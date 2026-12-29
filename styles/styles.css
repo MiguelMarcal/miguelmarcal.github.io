@@ -19,6 +19,7 @@ a:hover { color: #cc0000; }
 #header p { margin: 0; }
 #header .name { font: bold 2.4rem/1.15 Georgia, "Times New Roman", serif; color: #171b2c; }
 #header .sub { color: #46566a; }
+#header .contact { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
 
 /* Tabs */
 #tabs { background: #d5dee8; border-bottom: 1px solid #4d5f75; padding: 0 1rem; }
@@ -28,7 +29,7 @@ a:hover { color: #cc0000; }
 #tabs a:hover { background: #eef2f6; color: #cc0000; }
 #tabs a[aria-current] { background: #fff; border-bottom-color: #fff; font-weight: bold; }
 
-/* Layout: side boxes, then panels in one, two or three columns */
+/* Layout: side boxes (Home only), then panels in one, two or three columns */
 #cols { flex: 1; display: flex; align-items: flex-start; gap: 1.4rem; padding: 1.4rem; }
 #side { flex: 0 0 17rem; font-size: .9rem; }
 #main { flex: 1; min-width: 0; }
@@ -71,7 +72,9 @@ code { font-family: "Courier New", Courier, monospace; font-weight: bold; white-
   html { font-size: 15.5px; }
   body { padding: 0; }
   #page { border: 0; min-height: 100vh; }
-  #header { padding: .8rem .9rem; gap: .8rem; }
+  #header { flex-wrap: wrap; padding: .8rem .9rem; gap: .6rem .8rem; }
+  #header > div { flex: 1; }
+  #header .contact { flex: 0 0 100%; margin: 0; gap: .2rem 1.1rem; font-size: .85rem; }
   #header img { width: 3.9rem; }
   #header .name { font-size: 1.65rem; }
   #header .sub { font-size: .85rem; line-height: 1.4; }
@@ -80,8 +83,10 @@ code { font-family: "Courier New", Courier, monospace; font-weight: bold; white-
   #tabs li { margin: 0; }
   #tabs a, #tabs a[aria-current] { padding: .45rem .65rem; border: 1px solid #4d5f75; border-radius: 3px; font-size: .85rem; }
   #cols { flex-direction: column; align-items: stretch; padding: 1rem .9rem; }
-  #side { order: 2; flex: none; }
-  #main { flex: none; }
+  #side { display: contents; font-size: .9rem; }
+  .box { order: 2; margin: 0; }
+  .box:first-child { order: 0; }
+  #main { flex: none; order: 1; }
   .panel { padding: 0 .8rem .3rem; }
   .panel > h2 { margin: 0 -.8rem .8rem; padding: .4rem .8rem; }
   .cv { padding: .4rem; }

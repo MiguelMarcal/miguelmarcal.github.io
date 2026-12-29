@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - Miguel Marçal</title>
-<meta name="description" content="Miguel Marçal, Information Security master's student in Lisbon, looking for a first role in security.">
+<meta name="description" content="Miguel Marçal, Information Security master's student in Lisbon, looking for a security role.">
 <meta property="og:title" content="Projects - Miguel Marçal">
-<meta property="og:description" content="Information Security master's student in Lisbon, looking for a first role in security.">
+<meta property="og:description" content="Information Security master's student in Lisbon, looking for a security role.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miguelmarcal.github.io/WebsiteP/projects.html">
 <meta property="og:image" content="https://miguelmarcal.github.io/WebsiteP/Files/logo.png">
@@ -22,6 +22,11 @@
     <p class="name">Miguel Marçal</p>
     <p class="sub">Information Security master's student, Lisbon</p>
   </div>
+  <ul class="contact">
+    <li><a href="mailto:miguelmarcal345@gmail.com">miguelmarcal345@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/miguel-mar%C3%A7al-208008215">LinkedIn</a></li>
+    <li><a href="https://tryhackme.com/p/MiguelES">TryHackMe</a></li>
+  </ul>
 </div>
 
 <nav id="tabs">
@@ -37,19 +42,9 @@
 </nav>
 
 <div id="cols">
-  <div id="side">
-    <div class="box">
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="mailto:miguelmarcal345@gmail.com">miguelmarcal345@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/miguel-mar%C3%A7al-208008215">LinkedIn</a></li>
-        <li><a href="https://tryhackme.com/p/MiguelES">TryHackMe</a></li>
-      </ul>
-    </div>
-  </div>
   <main id="main">
     <h1>Projects</h1>
-    <p class="jump">Jump to: <a href="#risk">Risk assessment</a> | <a href="#cve">CVE platform</a> | <a href="#pentest">Penetration testing</a> | <a href="#usb">USB forensics</a> | <a href="#security">More security projects</a> | <a href="#own">On my own</a> | <a href="#other">Other class projects</a></p>
+    <p class="jump">Jump to: <a href="#risk">Risk assessment</a> | <a href="#pentest">Penetration testing</a> | <a href="#soc">SOC simulation</a> | <a href="#cve">CVE platform</a> | <a href="#usb">USB forensics</a> | <a href="#security">More security projects</a> | <a href="#own">On my own</a> | <a href="#other">Other class projects</a></p>
     <div class="flow">
       <section class="panel" id="risk">
         <h2>Risk assessment of a small company</h2>
@@ -59,13 +54,6 @@
         <p>We also looked at the company's security as a whole. Buying controls wouldn't be enough: it also needed staff training, written plans and regular tests of its procedures.</p>
         <p class="used"><b>Used:</b> ISO/IEC 27005, Portugal's QNRCS framework, the CiberCheckUp tool from Portugal's cybersecurity centre (CNCS), Excel</p>
       </section>
-      <section class="panel" id="cve">
-        <h2>Vulnerability (CVE) platform in the cloud</h2>
-        <p class="info">Master's group project | March to June 2026</p>
-        <p>A platform where companies register their assets and see which known vulnerabilities affect them. Researchers can comment on vulnerabilities, rate them and submit new ones.</p>
-        <p>It has eight services, deployed on Google Cloud. One of them matches the CVE catalogue to each company's assets, and another sends the alerts. Companies and researchers have separate roles.</p>
-        <p class="used"><b>Used:</b> Java (Spring Boot), Node.js, REST, gRPC, PostgreSQL, BigQuery, Redis, JWT, Docker, Kubernetes (GKE), GitHub Actions for CI/CD, npm audit for vulnerable packages, Prometheus and Grafana for monitoring</p>
-      </section>
       <section class="panel" id="pentest">
         <h2>Penetration testing and vulnerability management</h2>
         <p class="info">Master's group project | Spring 2026</p>
@@ -73,15 +61,30 @@
         <ul>
         <li><b>Python web app:</b> Bandit pointed to an SQL injection in the login. Testing it by hand, we could open any account if we knew the username.</li>
         <li><b>Java file server:</b> by hand, we found a path traversal that read files outside the shared folder, and that anyone could connect without logging in. Semgrep showed that the traffic wasn't encrypted. We also fuzzed it with Boofuzz, and with a Python script that tried a list of path traversal payloads.</li>
-        <li><b>Practice app in PHP:</b> SQLMap for SQL injection, OWASP ZAP for XSS, Commix for command injection, and manual testing for file inclusion and uploads.</li>
+        <li><b>Practice app in PHP:</b> SQLMap found SQL injection, OWASP ZAP found XSS and Commix found command injection. We tested file inclusion and file uploads by hand.</li>
         </ul>
         <p>After that, we took the problems reported in another group's app, linked the duplicates in MISP, ranked them by their impact on the business and wrote fixes.</p>
         <p class="used"><b>Used:</b> SQLMap, OWASP ZAP, Commix, Bandit, Semgrep, Horusec, Boofuzz, Netcat, Python, MISP, CVSS, manual testing</p>
       </section>
+      <section class="panel" id="soc">
+        <h2>SOC simulation: phishing investigation</h2>
+        <p class="info">TryHackMe, on my own | October 2026</p>
+        <p>A simulated security operations centre, with 36 alerts to review. Behind them was an attack that started with a phishing email, where a shortcut was disguised as a PDF invoice.</p>
+        <p>In Splunk, I searched the Sysmon logs by parent process and put the events in order: PowerShell ran on the victim's computer, opened the finance share, copied the files and sent them out hidden in DNS queries. I identified every alert that was part of the attack.</p>
+        <p class="used"><b>Used:</b> Splunk, Sysmon logs</p>
+      </section>
+      <section class="panel" id="cve">
+        <h2>Vulnerability (CVE) platform in the cloud</h2>
+        <p class="info">Master's group project | March to June 2026</p>
+        <p>A platform where companies register their assets and see which known vulnerabilities affect them. Researchers can comment on vulnerabilities, rate them and submit new ones.</p>
+        <p>It has eight services, deployed on Google Cloud. One of them matches the CVE catalogue to each company's assets, and another sends the alerts. Companies and researchers have separate roles.</p>
+        <p class="used"><b>Used:</b> Java (Spring Boot), Node.js, REST, gRPC, PostgreSQL, BigQuery, Redis, JWT, Docker, Kubernetes (GKE), GitHub Actions for CI/CD, npm audit for vulnerable packages, Prometheus and Grafana for monitoring</p>
+      </section>
       <section class="panel" id="usb">
         <h2>Forensic analysis of a USB drive</h2>
         <p class="info">Master's group project | November 2026</p>
-        <p>A simulated police case, with an expert report at the end. We checked the image's hashes and looked at its files byte by byte in FTK Imager. One of them was named as an MP3 but began with <code>50 4B 03 04</code>, which is how a ZIP file starts, and a Word document is a ZIP file inside. With the right extension, it opened in Word, and we decoded the message in it with CyberChef.</p>
+        <p>A simulated police case, with an expert report at the end. We started by checking the hashes, to make sure our copy of the drive was intact.</p>
+        <p>One file was named as an MP3 but wouldn't play. FTK Imager showed that it began with <code>50 4B 03 04</code>, the signature of a ZIP file, which Word documents also use. As a .docx it opened in Word, and we decoded the message in it with CyberChef.</p>
         <p>In Autopsy, we searched the whole drive, including deleted files and unused space, and built a timeline. It showed signs that data had been wiped on purpose.</p>
         <p class="used"><b>Used:</b> FTK Imager, Autopsy and The Sleuth Kit, CyberChef, SHA-1 and SHA-256 hashes</p>
       </section>
@@ -89,7 +92,7 @@
         <h2>More security projects</h2>
         <ul>
         <li id="gallery"><b>Tamper-evident log</b> (master's group project, 2026). Groups built encrypted logs and attacked each other's. Ours was in Python, with AES-GCM, HMAC and a hash chain. To attack the others, we read their code and wrote short Python scripts, which got past their checks by cutting, reordering and replacing log files.</li>
-        <li id="soc"><b>SOC simulation</b> (TryHackMe, on my own). Went through 36 alerts in Splunk and followed an attack from a phishing email to data theft over DNS. Searching the Sysmon logs by parent process showed PowerShell starting the programs that copied the files and sent them out.</li>
+        <li><b>Firewall and intrusion detection</b> (bachelor's class project). We secured a Linux machine running a Java TLS server, with iptables firewall rules and Snort rules to detect port scans, brute force and ping floods.</li>
         <li><b>Secure file sharing</b> (bachelor's group project, 2025). A Java client and server with TLS, files encrypted with AES, keys protected with RSA, digital signatures and salted password hashes (PBKDF2).</li>
         <li><b>IoT server with two-factor login</b> (bachelor's group project, 2024). Devices send temperatures and images to a Java server. Login uses TLS, a signed challenge and a code sent by email, and the server compares a hash of the client program to check that it wasn't changed. The keys and certificates were made with keytool.</li>
         </ul>
@@ -99,9 +102,7 @@
         <ul>
         <li><b>Projects Handler</b> (Python, 2023 to 2024). A terminal program that keeps my projects, ideas and to-do lists in one place, and can create the folder and GitHub repository for a new one.</li>
         <li><b>Weekly schedule</b> (Python, 2023 to 2024). A small desktop app to plan the week hour by hour. It saves when you close it and highlights the current hour.</li>
-        <li><b>Price checker</b> (Bash and GitHub Actions, 2025). Looked up the prices of a chair and a keyboard every four hours and sent the result to my phone.</li>
         <li><b>GitHub user search</b> (Node.js and PostgreSQL, 2022). A command-line tool made for an internship challenge. It looks up GitHub users, saves them in a database, finds them by location and shows the languages they use.</li>
-        <li><b>Pomodoro timer</b> (JavaScript, 2023). A web page that times work and breaks.</li>
         <li><b>My Linux setup</b> (2025 to 2026). Fedora with Hyprland, starting from JaKooLit's configuration, and a Conky panel for the desktop. I keep the files in Git.</li>
         </ul>
       </section>
