@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects - Miguel Marçal</title>
+<meta name="description" content="Miguel Marçal, Information Security master's student in Lisbon, looking for a first role in security.">
+<meta property="og:title" content="Projects - Miguel Marçal">
+<meta property="og:description" content="Information Security master's student in Lisbon, looking for a first role in security.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miguelmarcal.github.io/WebsiteP/projects.html">
+<meta property="og:image" content="https://miguelmarcal.github.io/WebsiteP/Files/logo.png">
+<link rel="icon" type="image/png" href="Files/logo.png">
+<link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<div id="page">
+
+<div id="header">
+  <a href="index.html"><img src="Files/logo.png" width="271" height="213" alt="Home"></a>
+  <div>
+    <p class="name">Miguel Marçal</p>
+    <p class="sub">Information Security master's student, Lisbon</p>
+  </div>
+</div>
+
+<nav id="tabs">
+  <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="studies.html">Studies</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="volunteering.html">Volunteering</a></li>
+      <li><a href="cv.html">CV</a></li>
+  </ul>
+</nav>
+
+<div id="cols">
+  <div id="side">
+    <div class="box">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:miguelmarcal345@gmail.com">miguelmarcal345@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/miguel-mar%C3%A7al-208008215">LinkedIn</a></li>
+        <li><a href="https://tryhackme.com/p/MiguelES">TryHackMe</a></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Right now</h2>
+      <ul>
+        <li>Master's in Information Security, University of Lisbon</li>
+        <li>Working part-time at Aptoide</li>
+        <li>Preparing for PT1 (TryHackMe) and APIsec Certified Professional</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Looking for</h2>
+      <p>My first security role. Internship, part-time or full-time, in Lisbon or remote.</p>
+    </div>
+  </div>
+  <main id="main">
+    <h1>Projects</h1>
+    <p class="jump">Jump to: <a href="#risk">Risk assessment</a> | <a href="#cve">CVE platform</a> | <a href="#pentest">Penetration testing</a> | <a href="#usb">USB forensics</a> | <a href="#security">More security projects</a> | <a href="#own">On my own</a> | <a href="#other">Other class projects</a></p>
+    <div class="flow">
+      <section class="panel" id="risk">
+        <h2>Risk assessment of a small company</h2>
+        <p class="info">Master's group project | December 2026</p>
+        <p>A risk study of a fictional 3D printing company with 12 employees, using ISO/IEC 27005 and Portugal's QNRCS. We assessed nine risks, compared ten security controls by cost and benefit, and made three recommendations, each within a €22,000 budget.</p>
+        <p>The highest expected yearly cost came from depending on a single supplier with seven days of stock, just ahead of ransomware. We recommended a second supplier and 30 days of stock.</p>
+        <p>A fire is very unlikely, but a single one could end the company. In our numbers, fire detection and suppression would never pay for itself, and we explained when it would still be worth having.</p>
+        <table>
+        <caption>The nine risks, by expected yearly cost</caption>
+        <thead><tr><th scope="col">Risk</th><th scope="col" class="num">One event</th><th scope="col" class="num">Per year</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Only supplier unavailable</th><td class="num">€78,475</td><td class="num max">€7,848</td></tr>
+        <tr><th scope="row">Ransomware</th><td class="num">€37,125</td><td class="num">€7,425</td></tr>
+        <tr><th scope="row">Client projects copied</th><td class="num">€35,000</td><td class="num">€5,250</td></tr>
+        <tr><th scope="row">Printers stolen</th><td class="num">€34,547</td><td class="num">€3,455</td></tr>
+        <tr><th scope="row">Two-day power cut</th><td class="num">€4,825</td><td class="num">€2,413</td></tr>
+        <tr><th scope="row">Leak in the server room</th><td class="num">€12,538</td><td class="num">€1,881</td></tr>
+        <tr><th scope="row">Server hardware failure</th><td class="num">€8,013</td><td class="num">€1,603</td></tr>
+        <tr><th scope="row">Fire destroys the site</th><td class="num max">€305,125</td><td class="num">€1,526</td></tr>
+        <tr><th scope="row">Dispatch mistakes</th><td class="num">€1,500</td><td class="num">€600</td></tr>
+        </tbody>
+        </table>
+        <p class="info">Estimates for a fictional company, before any new controls. The highest value in each column is in yellow.</p>
+      </section>
+      <section class="panel" id="cve">
+        <h2>Vulnerability (CVE) platform in the cloud</h2>
+        <p class="info">Master's group project | March to June 2026</p>
+        <p>A platform where companies register their assets and see which known vulnerabilities affect them. Researchers can comment on vulnerabilities, rate them and submit new ones.</p>
+        <p>It has eight services in Java and Node.js, deployed on Google Cloud with Kubernetes. We set up CI/CD with GitHub Actions, monitoring with Prometheus and Grafana, and separate roles for companies and researchers.</p>
+      </section>
+      <section class="panel" id="pentest">
+        <h2>Penetration testing and vulnerability management</h2>
+        <p class="info">Master's group project | Spring 2026</p>
+        <p>Each group built an app with vulnerabilities planted on purpose, then tested the ones from other groups. Ours was a photo-sharing site in PHP. In the others we found an SQL injection that opened any account if you knew the username, and a path traversal that read files outside the shared folder.</p>
+        <p>After that, we took the problems found in another group's app, ranked them by their impact on the business and wrote fixes.</p>
+      </section>
+      <section class="panel" id="usb">
+        <h2>Forensic analysis of a USB drive</h2>
+        <p class="info">Master's group project | November 2026</p>
+        <p>A simulated police case, with an expert report at the end. One of the files was named as an MP3 but began with the bytes <code>50 4B 03 04</code>, which is how a ZIP file starts, and a Word document is a ZIP file inside. With the right extension, it opened in Word.</p>
+        <p>We also found signs that data had been wiped on purpose. We used Autopsy and FTK Imager.</p>
+      </section>
+      <section class="panel" id="security">
+        <h2>More security projects</h2>
+        <ul>
+        <li><b>Tamper-evident log</b> (master's group project, 2026). Groups built encrypted logs and attacked each other's. Ours used AES-GCM, HMAC and a hash chain. We got past other groups' checks by cutting, reordering and replacing log files.</li>
+        <li><b>SOC simulation</b> (TryHackMe, on my own). Went through 36 alerts in Splunk and followed an attack from a phishing email to data theft over DNS.</li>
+        <li><b>Secure file sharing</b> (bachelor's group project, 2025). A Java client and server with TLS, encrypted files, digital signatures and salted password hashes.</li>
+        <li><b>IoT server with two-factor login</b> (bachelor's group project, 2024). Devices send temperatures and images to a Java server. Login uses TLS, a signed challenge and a code sent by email, and the server checks that the client program wasn't changed.</li>
+        </ul>
+      </section>
+      <section class="panel" id="own">
+        <h2>Things I built on my own</h2>
+        <ul>
+        <li><b>Projects Handler</b> (Python, 2023 to 2024). A terminal program that keeps my projects, ideas and to-do lists in one place, and can create the folder and GitHub repository for a new one.</li>
+        <li><b>Weekly schedule</b> (Python, 2023 to 2024). A small desktop app to plan the week hour by hour. It saves when you close it and highlights the current hour.</li>
+        <li><b>Price checker</b> (Bash and GitHub Actions, 2025). Looked up the prices of a chair and a keyboard every four hours and sent the result to my phone.</li>
+        <li><b>GitHub user search</b> (Node.js and PostgreSQL, 2022). A command-line tool made for an internship challenge. It looks up GitHub users, saves them in a database, finds them by location and shows the languages they use.</li>
+        <li><b>Pomodoro timer</b> (JavaScript, 2023). A web page that times work and breaks.</li>
+        <li><b>My Linux setup</b> (2025 to 2026). Fedora with Hyprland, starting from JaKooLit's configuration, and a Conky panel for the desktop. I keep the files in Git.</li>
+        </ul>
+      </section>
+      <section class="panel" id="other">
+        <h2>Other class projects</h2>
+        <ul>
+        <li><b>Fault-tolerant data store</b> (master's group project, 2026). A Python store with three copies of the data that keeps working when one crashes.</li>
+        <li><b>Taxi company web app</b> (bachelor's group project, 2025). Shifts, trip requests, prices and invoices, built in three Scrum sprints with MongoDB, Express, Angular and Node.js.</li>
+        <li><b>Process simulation</b> (bachelor's group project, 2023). Clients, intermediaries and companies running as separate Linux processes in C, with shared memory, semaphores and signals.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="footer">Miguel Marçal | <a href="mailto:miguelmarcal345@gmail.com">miguelmarcal345@gmail.com</a> | Last updated: December 2026</div>
+
+</div>
+</body>
+</html>

@@ -1,78 +1,101 @@
-body{
-    font-family: 'sora';
-    color: black;
-    margin-top: 0;
+* { box-sizing: border-box; }
+html { font-size: clamp(15px, 10px + .36vw, 19px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 14px;
+  background: #8b9cb0 repeating-linear-gradient(#8b9cb0 0 2px, #8495a9 2px 4px);
+  color: #222;
+  font: 1rem/1.6 Verdana, Geneva, "DejaVu Sans", sans-serif;
 }
-iframe{
-    min-height: 300px;
-    max-width: 530px;
-}
-.navbar {
-    display: flex;
-    justify-content: center;
-    background-color: rgba(255, 255, 255, 0.9);
-    position: sticky;
-    top: 0;
-}
-.navbar > ul {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.navbar > ul > li > a{
-    color: black;
-}
-a{
-    color: inherit;
-    text-decoration: inherit;
-    font-size: medium;
-    color: blue;
-    padding: 0 5px;
-}
-a:hover{
-    color: red;
-}
-.atual{
-    border-bottom: 4px solid black;
-    background-color: rgba(128, 128, 128, 0.3);
-}
-.corpo{
-    padding: 0 10%;
-}
-li{
-    padding: 10px 0;
-}
-.listaUni > li{
-    padding: 4px;
-}
-.skillsgrid{
-    display: flex;
-}
+a { color: #003399; }
+a:visited { color: #5b3a86; }
+a:hover { color: #cc0000; }
 
-@media only screen and (max-width: 600px){
-    iframe{
-        display: none;
-    }
-}
-@media only screen and (max-width: 450px){
-    .skillsgrid{
-        display: block;
-    }
-    .baixo{
-        margin-top: 0;
-    }
-    .cima{
-        margin-bottom: 0;
-    }
-}
+#page { display: flex; flex-direction: column; min-height: calc(100vh - 28px); background: #fff; border: 1px solid #4d5f75; }
 
+/* Header */
+#header { display: flex; align-items: center; gap: 1.4rem; padding: 1rem 1.4rem; background: #e4eaf1 linear-gradient(#fff, #d5dee8); }
+#header img { width: 6.5rem; height: auto; display: block; mix-blend-mode: multiply; }
+#header p { margin: 0; }
+#header .name { font: bold 2.4rem/1.15 Georgia, "Times New Roman", serif; color: #171b2c; }
+#header .sub { color: #46566a; }
 
-/* Remover a ScrollBar devido a criar problemas no layout da pagina */
-body::-webkit-scrollbar {
-    width: 0px;
+/* Tabs */
+#tabs { background: #d5dee8; border-bottom: 1px solid #4d5f75; padding: 0 1rem; }
+#tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; padding: 0; }
+#tabs li { margin-bottom: -1px; }
+#tabs a { display: block; padding: .45rem 1.1rem; border: 1px solid #4d5f75; border-radius: 4px 4px 0 0; background: #a9b9ca linear-gradient(#c3cfdc, #a3b4c6); color: #171b2c; text-decoration: none; }
+#tabs a:hover { background: #eef2f6; color: #cc0000; }
+#tabs a[aria-current] { background: #fff; border-bottom-color: #fff; font-weight: bold; }
+
+/* Layout: side boxes, then panels in one, two or three columns */
+#cols { flex: 1; display: flex; align-items: flex-start; gap: 1.4rem; padding: 1.4rem; }
+#side { flex: 0 0 17rem; font-size: .9rem; }
+#main { flex: 1; min-width: 0; }
+.flow { columns: 3 31rem; column-gap: 1.2rem; }
+.two, .three { display: grid; gap: 1.2rem; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.two .panel, .three .panel { margin: 0; }
+.panel, .box { border: 1px solid #9fb0c2; margin-bottom: 1.2rem; }
+.panel { break-inside: avoid; padding: 0 1rem .4rem; }
+.panel > h2 { margin: 0 -1rem .8rem; padding: .4rem 1rem; background: #e4eaf1 linear-gradient(#f4f7fa, #dbe3ec); border-bottom: 1px solid #9fb0c2; }
+.box h2 { margin: 0; padding: .3rem .7rem; font: bold .9rem/1.5 Verdana, Geneva, "DejaVu Sans", sans-serif; color: #fff; background: #4a6785 linear-gradient(#5b7a9a, #3f5b78); }
+.box ul, .box p { margin: 0; padding: .6rem .7rem; list-style: none; }
+.box li + li { margin-top: .4rem; }
+
+/* Text */
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; color: #2f4a66; }
+h1 { font-size: 1.9rem; margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 2px solid #9fb0c2; }
+h2 { font-size: 1.3rem; }
+p { margin: 0 0 .8rem; }
+.panel ul { margin: 0 0 .8rem; padding-left: 1.5rem; }
+.panel li { margin-bottom: .35rem; }
+.info { color: #5a6675; font-size: .9rem; margin-bottom: .6rem; }
+.jump a { white-space: nowrap; }
+code { font-family: "Courier New", Courier, monospace; font-weight: bold; white-space: nowrap; }
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 .4rem; font-size: .92rem; }
+caption { text-align: left; font-weight: bold; padding-bottom: .4rem; }
+th, td { border: 1px solid #9fb0c2; padding: .3rem .6rem; text-align: left; }
+thead th { background: #d5dee8; }
+tbody th { font-weight: normal; }
+tbody tr:nth-child(even) { background: #f3f6f9; }
+.num { text-align: right; white-space: nowrap; }
+td.max { background: #ffffbf; font-weight: bold; }
+
+.cv { display: block; padding: 1.2rem; background: #c3cdd8; border: 1px solid #9fb0c2; }
+.cv img { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; border: 1px solid #4d5f75; }
+
+#footer { padding: .7rem 1.4rem; background: #e4eaf1; border-top: 1px solid #9fb0c2; font-size: .85rem; color: #46566a; text-align: center; }
+
+@media (max-width: 1250px) {
+  .three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-body::-moz-scrollbar {
-    width: 0px;
-  }
-  
+@media (max-width: 1100px) {
+  .two, .three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  html { font-size: 15.5px; }
+  body { padding: 0; }
+  #page { border: 0; min-height: 100vh; }
+  #header { padding: .8rem .9rem; gap: .8rem; }
+  #header img { width: 3.9rem; }
+  #header .name { font-size: 1.65rem; }
+  #header .sub { font-size: .85rem; line-height: 1.4; }
+  #tabs { padding: .5rem .9rem; }
+  #tabs ul { gap: 5px; }
+  #tabs li { margin: 0; }
+  #tabs a, #tabs a[aria-current] { padding: .45rem .65rem; border: 1px solid #4d5f75; border-radius: 3px; font-size: .85rem; }
+  #cols { flex-direction: column; align-items: stretch; padding: 1rem .9rem; }
+  #side { order: 2; flex: none; }
+  #main { flex: none; }
+  .panel { padding: 0 .8rem .3rem; }
+  .panel > h2 { margin: 0 -.8rem .8rem; padding: .4rem .8rem; }
+  .cv { padding: .4rem; }
+}
+@media print {
+  body { background: none; padding: 0; }
+  #tabs, #side { display: none; }
+  #page { border: 0; }
+}
